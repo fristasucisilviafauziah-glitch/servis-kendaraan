@@ -1,6 +1,8 @@
 import os
 
-ALLOWED_HOSTS = ['*'] 
+SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-servis-kendaraan-dev-key-2026')
+
+ALLOWED_HOSTS = ['*']
 
 DATABASES = {
     'default': {
