@@ -1,8 +1,13 @@
 FROM python:3.10-slim
+
 WORKDIR /app
-RUN apt-get update && apt-get install -y libpq-dev gcc
-COPY requirements.txt /app/
+
+COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-COPY . /app/
-EXPOSE 8000
-CMD ["sh", "-c", "python manage.py migrate && gunicorn --bind 0.0.0.0:8000 servis_kendaraan.wsgi:application"]
+
+COPY . .
+# <-- Kode aplikasi sudah masuk ke /app di sini
+
+RUN python manage.py collectstatic --noinput
+
+CMD ["gunicorn", "servis_kendaraan.wsgi:application", "--bind", "0.0.0.0:8000"]
