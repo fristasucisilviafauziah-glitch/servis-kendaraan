@@ -2,6 +2,10 @@ from django.contrib import admin
 from django.http import HttpResponse
 from django.urls import path
 
+admin.site.site_header = 'AutoRemind — Servis Kendaraan Admin'
+admin.site.site_title = 'AutoRemind Admin'
+admin.site.index_title = 'Manajemen Servis Kendaraan'
+
 
 def home(request):
     html = """<!DOCTYPE html>
